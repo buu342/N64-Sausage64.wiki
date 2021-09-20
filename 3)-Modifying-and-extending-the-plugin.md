@@ -10,6 +10,8 @@ Most of the plugin happens in 3 functions:
 # The helper classes
 The helper classes are as follows:
 
+## Mesh related
+
 ### S64Vertex
 This class contains the information of a single vertex, being:
 ```py
@@ -30,13 +32,15 @@ self.mat   = "" # Material name for this face
 This class contains the information of a single mesh, being:
 ```py
 self.name  = ""     # Mesh (Bone) name
-self.verts = {}     # Dictionary of S64Vertex, with the key being the vertex index
+self.verts = {}     # (Ordered) Dictionary of S64Vertex, with the key being the vertex index
 self.faces = []     # List of S64Face
 self.root  = Vector # Bone root location
 ```
 
+## Animation related
+
 ### S64KeyFrame
-This class contains the information of a single keyframe, being:
+This class contains the information of a single mesh's frame data, being:
 ```py
 self.bone  = ""           # Affected mesh name
 self.pos   = Vector       # Bone displacement from its rest position
@@ -48,7 +52,7 @@ self.scale = Vector       # Bone scale from its rest size
 This class contains the information of a single animation, being:
 ```py
 self.name   = "" # Animation name
-self.frames = {} # Dictionary of S64KeyFrame, with the key being the affected mesh name
+self.frames = {} # (Ordered) Dictionary of S64KeyFrame, with the key being the keyframe number
 ```
 
 # Debugging the classes
