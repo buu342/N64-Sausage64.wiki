@@ -18,6 +18,9 @@ You cannot have materials or bones named "None", as these names are reserved for
 ### Faces can only have up to 4 vertices
 This limitation is purely due to the Nintendo64's restrictions. Because of that, **this is likely going to change in a future version of the format**.
 
+### Materials
+You can choose not to assign a material to a face. This will cause it to export with the material name "None".
+
 # Animation
 
 ### Models do not need animations
