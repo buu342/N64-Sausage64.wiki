@@ -23,10 +23,10 @@ You can choose not to assign a material to a face. This will cause it to export 
 
 # Animation
 
-### Models do not need animations
+### Models do not need animations nor bones.
 This format also supports non-animated models.
 
-### Animations must be done via armatures
+### However, animations must be done via armatures
 This is a limitation of the exporter's design. If you want to have a moving/rotating/scaling part, it needs to be attached to a bone. My exporter ignores object animations.
 
 ### One bone per vertex
