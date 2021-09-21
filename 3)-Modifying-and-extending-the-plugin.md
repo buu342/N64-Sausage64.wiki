@@ -52,7 +52,7 @@ self.scale = Vector       # Bone scale from its rest size
 This class contains the information of a single animation, being:
 ```py
 self.name   = "" # Animation name
-self.frames = {} # (Ordered) Dictionary of S64KeyFrame, with the key being the keyframe number
+self.frames = {} # (Ordered) Dictionary containing a dictionary of S64KeyFrame, with the key of the outer dictionary being the keyframe number, and the inner key being the mesh name.
 ```
 
 # Debugging the classes
