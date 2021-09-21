@@ -67,7 +67,7 @@ Between the `BEGIN` and `END` keywords is the animation data for each mesh (bone
 ```c
 NAME x y z xr yr zr xs ys zs
 ```
-Where `NAME` is the name of the mesh, `x y z` is the displacement, `xr yr zr` is the rotation on each axis in degrees, and `xs xy xz` is the scale in each axis. 
+Where `NAME` is the name of the mesh, `x y z` is the displacement, `xr yr zr` is the rotation on each axis in **radians**, and `xs xy xz` is the scale in each axis. 
 
 The displacement is relative to the rest position, and the rotation + scale is relative to the mesh without any transformations. This means that, to apply a rotation properly, the mesh must first be moved to (0, 0, 0) by displacing it with the inverse of the `ROOT` value, scaled + rotated + and moved (in that order) according to the frame data, and then positioned back to the correct place by displacing it with the `ROOT`value.
 
