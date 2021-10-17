@@ -93,6 +93,11 @@ void create_playerobject()
     sausage64_set_predrawfunc(&modeldata, handleplayerface);
 }
 
+void update_playerobject()
+{
+    sausage64_advance_anim(&modeldata);
+}
+
 void draw_playerobject()
 {
     sausage64_drawmodel(glistp, &modeldata);
