@@ -72,7 +72,7 @@ If you want to have multiple player objects using the same model+animation set, 
 
 # Drawing the model
 To draw the model, simply call the `sausage64_drawmodel` function, which takes the display list pointer and the model helper:
-```
+```c
 sausage64_drawmodel(glistp, &modeldata);
 ```
 
