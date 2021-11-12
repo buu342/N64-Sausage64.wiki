@@ -36,7 +36,9 @@ Because this format is designed for "sausage link" animations, you can only have
 Any bones that are marked as non deformable will be ignored on export. If you have bones that do not contain any vertices with weights on them (such as IK helper bones and pole targets), it is recommended that you select the bone in Edit or Pose mode, go to the bone tab, and ensure that "Deform" is disabled. This will make exporting *slightly* faster.
 
 ### Unused vertex groups can cause problems
-Due to the exporter's design, if you have vertex groups which are unused, you might get an error saying `Vertex group NAMEHERE does not match any bone names`. To fix this, select the mesh in Object mode, go to Edit mode, press the "Object data" tab, go to vertex groups, find the group with the name in the error message, and remove it. Make sure those vertices did not have their weights messed up as a result of the removal. This error message is not really necessary and will probably be removed in a future version of the exporter.
+Due to the exporter's design, if you have vertex groups which don't match any bones, you might get a warning saying `Vertex group NAMEHERE does not match any bone names`, which might result in slightly broken animations. 
+
+To fix this, select the mesh in Object mode, go to Edit mode, press the "Object data" tab, go to vertex groups, find the group with the name in the error message, and remove it. Make sure those vertices did not have their weights messed up as a result of the removal. 
 
 ### Join objects that share bones
 Due to a bug that I haven't had the patience to track down yet, if you have two separate objects that share a bone, one of those objects might not get exported. This will be fixed in a future version of the exporter. For now, you'll need to merge the two objects together. If you prefer, you can merge all the objects into one, you're not required to have separate meshes at all. You can even have separate armatures!
