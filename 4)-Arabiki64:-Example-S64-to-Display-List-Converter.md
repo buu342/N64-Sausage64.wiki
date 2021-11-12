@@ -1,6 +1,6 @@
 This page contains extra information regarding Arabiki64.
 
-### Textures
+# Textures
 
 Because Nintendo 64 display lists require texture information, the program will request input from the user to fill in those details. This process can be automated by feeding the tool a text file with list of texture information. The syntax of the text file should be as follows:
 ```
