@@ -40,9 +40,6 @@ Due to the exporter's design, if you have vertex groups which don't match any bo
 
 To fix this, select the mesh in Object mode, go to Edit mode, press the "Object data" tab, go to vertex groups, find the group with the name in the error message, and remove it. Make sure those vertices did not have their weights messed up as a result of the removal. 
 
-### Join objects that share bones
-Due to a bug that I haven't had the patience to track down yet, if you have two separate objects that share a bone, one of those objects might not get exported. This will be fixed in a future version of the exporter. For now, you'll need to merge the two objects together. If you prefer, you can merge all the objects into one, you're not required to have separate meshes at all. You can even have separate armatures!
-
 ### Fake users on animations / Removing animations from export
 If you do not wish for an animation to be exported, then enable "Fake User" on the action to disable it from exporting. If you using "Fake User" to prevent the animation from getting deleted when you close Blender, then I recommend you instead push it to the NLA stack to ensure that doesn't happen. 
 
