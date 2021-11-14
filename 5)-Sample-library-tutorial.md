@@ -6,16 +6,17 @@ The parser makes use of a bunch of data structs, of note are the `s64ModelData` 
 A detailed description of the struct is as follows:
 ```c
 typedef struct {
-    u8 interpolate;         // Boolean value that describes frame interpolation behaviour
-    u8 loop;                // Boolean value that describes animation looping behaviour
-    u32 curframeindex;      // The current index of the animation (in the Animation's keyframes array). 
-    OSTime nexttick;        // Timer for when the next animation tick will increment
-    s64Animation* curanim;  // A pointer to the current animation
-    u32 animtick;           // The current animation tick
-    Mtx* matrix;            // An array of matricies, one for each mesh object
-    void (*predraw)(u16);   // The pre draw function
-    void (*postdraw)(u16);  // The post draw function
-    s64ModelData* mdldata;  // The model data
+    u8 interpolate;            // Boolean value that describes frame interpolation behaviour
+    u8 loop;                   // Boolean value that describes animation looping behaviour
+    s64Animation* curanim;     // A pointer to the current animation
+    u32 curanimlen;            // The length (in frames) of the current animation
+    float animtick;            // The current animation tick
+    u32 curkeyframe;           // Which keyframe the animation is currently on
+    Mtx* matrix;               // An array of matricies, one for each mesh object
+    void (*predraw)(u16);      // The pre draw function
+    void (*postdraw)(u16);     // The post draw function
+    void (*animcallback)(u16); // The animation callback function
+    s64ModelData* mdldata;     // The model data
 } s64ModelHelper;
 ```
 
@@ -66,11 +67,11 @@ The default animation is set to the one who's `ANIMATION_X_Z` index is 0, so if 
 ```c
 sausage64_set_anim(&modeldata, ANIMATION_MyModel_Idle);
 ```
-Of course, any time you want to change an animation, you call this function again. To actually make the animation advance, however, you must call the `sausage64_advance_anim` function as often as possible (like in your update or game tick function). 
+Of course, any time you want to change an animation, you call this function again. To actually make the animation advance, however, you must call the `sausage64_advance_anim` function as often as possible (like in your update or game tick function). The second argument of this function is the tick to advance the animation by (the larger the number, the faster it animates forwards/backwards). 
 
 If you want to have multiple player objects using the same model+animation set, but operating individually from one another, you'd allocate a different `s64ModelHelper` for each object (but obviously, you give it the same `MODEL_X` macro in the `s64ModelData` argument of `sausage64_initmodel`).
 
-# Drawing the model
+# Drawing the model, and draw callbacks
 To draw the model, simply call the `sausage64_drawmodel` function, which takes the display list pointer and the model helper:
 ```c
 sausage64_drawmodel(glistp, &modeldata);
@@ -95,7 +96,7 @@ void create_playerobject()
 
 void update_playerobject()
 {
-    sausage64_advance_anim(&modeldata);
+    sausage64_advance_anim(&modeldata, 1.0);
 }
 
 void draw_playerobject()
@@ -106,3 +107,31 @@ void draw_playerobject()
 }
 ```
 For this to work, of course, you'll need to make sure that the display list for `Head` does not load another face texture afterwards (hence overwriting our custom load). In the parser program, you can prevent this texture load from happening by appending a texture definition with the `DONTLOAD` flag. 
+
+
+# Animation callbacks
+
+Similar to drawing callbacks, you can attach a callback function that executes when the animation finishes. This is useful, for instance, if you want to go back to the idle animation/state when a character finishes their attack animation. Similar to the `predraw` and `postdraw` callbacks, the function takes a single argument (which is the currently playing ANIMATION_X_Z value).
+
+Example usage:
+```c
+void handleanimfinish(u16 anim)
+{
+    if (anim == ANIMATION_MyCharacter_Attack1)
+        sausage64_set_anim(&modeldata, ANIMATION_MyModel_Idle);
+}
+
+void create_playerobject()
+{
+    sausage64_initmodel(modeldata, MODEL_MyCharacter, modelmatricies);
+    sausage64_set_anim(&modeldata, ANIMATION_MyModel_Attack1);
+    
+    // Set the animation callback function to the above one
+    sausage64_set_animcallback(&modeldata, handleanimfinish);
+}
+
+void update_playerobject()
+{
+    sausage64_advance_anim(&modeldata, 1.0);
+}
+```
