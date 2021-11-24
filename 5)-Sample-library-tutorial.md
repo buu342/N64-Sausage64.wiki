@@ -77,7 +77,7 @@ To draw the model, simply call the `sausage64_drawmodel` function, which takes t
 sausage64_drawmodel(glistp, &modeldata);
 ```
 
-Sometimes, you'll want to perform dynamic operations on models before or after they are drawn. For instance, you might want to load a different face texture depending on the context. For these sitatuions, you can provide a pre draw and post draw function to the model helper struct (using the `sausage64_set_predrawfunc` and `sausage64_set_postdrawfunc` functions respectively). These functions take a single argument, which is the current mesh index that is being drawn (hint, use the `MESH_X_Y` macro for this). Here's an example:
+Sometimes, you'll want to perform dynamic operations on models before or after they are drawn. For instance, you might want to load a different face texture depending on the context. For these situations, you can provide a pre draw and post draw function to the model helper struct (using the `sausage64_set_predrawfunc` and `sausage64_set_postdrawfunc` functions respectively). These functions take a single argument, which is the current mesh index that is being drawn (hint, use the `MESH_X_Y` macro for this). Here's an example:
 ```c
 void handleplayerface(u16 meshpart)
 {
