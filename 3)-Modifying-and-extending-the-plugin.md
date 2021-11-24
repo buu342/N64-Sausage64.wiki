@@ -1,4 +1,4 @@
-This page covers how to extend or modify the Blender plugin. It assumes that you already have Python knowledge, and old serves to further document the plugin.
+This page covers how to extend or modify the Blender plugin. It assumes that you already have Python knowledge, and only serves to further document the plugin.
 
 # The meat of the plugin
 
