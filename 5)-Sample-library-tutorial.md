@@ -63,7 +63,7 @@ void create_playerobject()
 }
 ```
 
-The default animation is set to the one who's `ANIMATION_X_Z` index is 0, so if you want it to be set to something else it's probably a good idea to call `sausage64_set_anim` afterwards initializing the model. Example, with an animation called `Idle`:
+The default animation is set to the one who's `ANIMATION_X_Z` index is 0, so if you want it to be set to something else it's probably a good idea to call `sausage64_set_anim` after initializing the model. Example, with an animation called `Idle`:
 ```c
 sausage64_set_anim(&modeldata, ANIMATION_MyModel_Idle);
 ```
