@@ -1,4 +1,4 @@
-This page covers the S64 model format. The models themselves are stores in text format, to simplify parsing.
+This page covers the S64 model format. The models themselves are stored in text format, to simplify parsing.
 
 # Comments
 The S64 model format supports C style comments, IE:
