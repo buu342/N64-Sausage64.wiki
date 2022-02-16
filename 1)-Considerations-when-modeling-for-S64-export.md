@@ -49,8 +49,5 @@ Because of the format's design, any time you add a keyframe, the exporter will a
 ### No need to bake animations
 The exporter does not need you to do this as it will retrieve the animation data with the IK and constraints applied automatically. Because of the above point, baking animations is probably a bad idea.
 
-### 360 rotations
-Due to a limitation of Blender's API, rotations that go above 360 (or below 0) are rolled over and, therefore, the exporter will not know which direction a bone was rotating at the time. Therefore, if you wish to have a 360 degree rotation, you will need to add a keyframe before and after the 360 rotation happens. This can be remedied in a future version of the exporter, but for now I'm not sure how to best tackle. 
-
 ### Scene FPS is ignored
 The scene FPS will have no impact on the exported file. This is likely to change in a future version of the format.
