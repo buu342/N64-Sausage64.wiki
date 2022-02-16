@@ -3,9 +3,6 @@ This page contains a list of considerations to make when making models for the S
 
 # Modeling
 
-### One UV map and color per vertex
-Currently, the format appends the UV and color data to each vertex directly, which means you cannot have a single vertex share multiple different UV coordinates or colors. If you wish to support this on your model, you are required to manually split the vertices (IE having two vertices in the exact same location, just with different data). **This is likely going to change in a future version of the format**. If splitting the vertices causes problems (IE, the vertex normals cause the edges to look sharp), well you're in luck, because:
-
 ### Custom normals are supported
 The plugin supports [split normals](https://docs.blender.org/manual/en/2.79/modeling/meshes/editing/normals.html) if using Blender 2.7, and custom edited normals in Blender 2.8 onwards. 
 
@@ -50,4 +47,4 @@ Because of the format's design, any time you add a keyframe, the exporter will a
 The exporter does not need you to do this as it will retrieve the animation data with the IK and constraints applied automatically. Because of the above point, baking animations is probably a bad idea.
 
 ### Scene FPS is ignored
-The scene FPS will have no impact on the exported file. This is likely to change in a future version of the format.
+Sausage64 assumes animations are at 30FPS. The scene FPS will have no impact on the exported file, however you can scale the animation speed to match the scene FPS on export.
