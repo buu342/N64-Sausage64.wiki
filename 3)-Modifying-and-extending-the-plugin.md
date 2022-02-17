@@ -44,10 +44,10 @@ self.root  = Vector # Bone root location
 ### S64KeyFrame
 This class contains the information of a single mesh's frame data, being:
 ```py
-self.bone  = ""           # Affected mesh name
-self.pos   = Vector       # Bone displacement from its rest position
-self.ang   = Euler('XYZ') # Bone rotation from its rest angle
-self.scale = Vector       # Bone scale from its rest size
+self.bone  = ""         # Affected mesh name
+self.pos   = Vector     # Bone displacement from its rest position
+self.ang   = Quaternion # Bone rotation from its rest angle
+self.scale = Vector     # Bone scale from its rest size
 ```
 
 ### S64Anim
