@@ -13,7 +13,7 @@ Modifiers are applied on export automatically.
 You cannot have materials or bones named "None", as these names are reserved for when a face has no texture and for when a mesh has no bones.
 
 ### Faces can only have up to 4 vertices
-This limitation is purely due to the Nintendo64's restrictions. Because of that, **this is likely going to change in a future version of the format**.
+This limitation is purely due to the Nintendo64's restrictions.
 
 ### Materials
 You can choose not to assign a material to a face. This will cause it to export with the material name "None".
