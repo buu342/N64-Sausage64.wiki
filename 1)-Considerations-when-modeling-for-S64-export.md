@@ -21,6 +21,8 @@ This limitation is purely due to the Nintendo64's restrictions.
 ### Materials
 You can choose not to assign a material to a face. This will cause it to export with the material name "None".
 
+### Custom bone properties
+The names of custom bone properties are exported as well.
 
 # Animation
 
