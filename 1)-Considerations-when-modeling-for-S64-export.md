@@ -3,6 +3,9 @@ This page contains a list of considerations to make when making models for the S
 
 # Modeling
 
+### Multiple UV, Normals, and Colors per vertex
+Sausage64 supports that by **duplicating the vertex** if one of the properties is different between vertices that share coordinates.
+
 ### Custom normals are supported
 The plugin supports [split normals](https://docs.blender.org/manual/en/2.79/modeling/meshes/editing/normals.html) if using Blender 2.7, and custom edited normals in Blender 2.8 onwards. 
 
