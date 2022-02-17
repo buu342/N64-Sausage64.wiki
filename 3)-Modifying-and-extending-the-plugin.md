@@ -34,6 +34,8 @@ This class contains the information of a single mesh, being:
 self.name  = ""     # Mesh (Bone) name
 self.verts = {}     # (Ordered) Dictionary of S64Vertex, with the key being the vertex index
 self.faces = []     # List of S64Face
+self.mats  = []     # List of materials used by this mesh
+self.props = []     # List of custom properties
 self.root  = Vector # Bone root location
 ```
 
