@@ -22,7 +22,7 @@ A mesh is a collection of vertices and faces. Each mesh begins with the word `BE
 The `ROOT` keyword specifies the mesh's displacement from the world origin (0, 0, 0). All the vertex coordinates are given in relation to (0, 0, 0). The root is given for animations, so that transformations can be applied correctly to the mesh later on. The root is, specifically, the position of this particular mesh's bone's head in Blender.
 
 ### Properties
-The `PROPERTIES` keyword specifies a list of custom properties to apply to this mesh, separated by spaces. These custom properties can be used for whatever the parser wants (for example, marking a bone as a [Billboard](http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/)).
+The `PROPERTIES` keyword specifies a list of custom properties to apply to this mesh, separated by spaces. These custom properties can be used for whatever the parser wants (for example, marking a bone as a [Billboard](http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/)). This keyword is optional.
 
 ### Vertices
 The start of the list of vertices in the mesh is indicated with the `BEGIN VERTICES` keyword, and terminates with the `END VERTICES` keyword. Between the two keywords is the list of vertices, and each vertex is described as such:
