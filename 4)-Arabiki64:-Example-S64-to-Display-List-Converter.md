@@ -14,6 +14,8 @@ Where:
 
 You can use the `DONTLOAD` flag to prevent Arabiki64 from generating display list commands for **loading** the texture/primitive color, **but still generate the change of flags**. This is useful, for instance, if you have a dynamic texture.
 
+Although, in order to change the texture before calling the display list, you need some sort of guarantee that said texture will always be first in the list... You can use the `LOADFIRST` flag to tell Arabiki64 to load this texture first. You obviously can't have multiple textures with this flag in one mesh.
+
 The default flags for all textures are as follows:
 ```
 Defualt Cycle: G_CYC_1CYCLE
