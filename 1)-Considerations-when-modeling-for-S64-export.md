@@ -36,7 +36,7 @@ This is a limitation of the exporter's design. If you want to have a moving/rota
 Because this format is designed for "sausage link" animations, you can only have one bone per vertex. The vertices should also not be connected to faces from other bones, as that will probably lead to undefined behavior on export. 
 
 ### Non deformable bones are ignored.
-Any bones that are marked as non deformable will be ignored on export. If you have bones that do not contain any vertices with weights on them (such as IK helper bones and pole targets), it is recommended that you select the bone in Edit or Pose mode, go to the bone tab, and ensure that "Deform" is disabled. This will make exporting *slightly* faster.
+Any bones that are marked as non deformable will be ignored on export. If you have bones that do not contain any vertices with weights on them (such as IK helper bones and pole targets), it is recommended that you select the bone in Edit or Pose mode, go to the bone tab, and ensure that "Deform" is disabled. This will help catch accidental weightings to one of these helper bones.
 
 ### Unused vertex groups can cause problems
 Due to the exporter's design, if you have vertex groups which don't match any bones, you might get a warning saying `Vertex group NAMEHERE does not match any bone names`, which might result in slightly broken animations. 
@@ -47,7 +47,7 @@ To fix this, select the mesh in Object mode, go to Edit mode, press the "Object 
 If you do not wish for an animation to be exported, then enable "Fake User" on the action to disable it from exporting. If you using "Fake User" to prevent the animation from getting deleted when you close Blender, then I recommend you instead push it to the NLA stack to ensure that doesn't happen. 
 
 ### The entire keyframe gets exported
-Because of the format's design, any time you add a keyframe, the exporter will add a keyframe for **every bone in that frame**.
+Because of the format's design, any time you add a keyframe, the exporter will add a keyframe for **every bone in that frame** on export. 
 
 ### No need to bake animations
 The exporter does not need you to do this as it will retrieve the animation data with the IK and constraints applied automatically. Because of the above point, baking animations is probably a bad idea.
