@@ -33,4 +33,4 @@ Default Geometry Mode: G_SHADE | G_ZBUFFER | G_CULL_BACK | G_SHADING_SMOOTH | G_
 
 If you wish to remove one of the default geometry modes, you can do so by listing it in the flags with an exclamation mark. For instance, if you wanted to have a texture without backface culling, you'd provide the flag: `!G_CULL_BACK`.
 
-Each texture should be separated by a new line. For an example texture list, check [sample/CatherineTextures.txt](../../tree/master/Sample%20Parser/sample/CatherineTextures.txt).
+Each texture should be separated by a new line. For an example texture list, check [sample/CatherineTextures.txt](../tree/master/Sample%20Parser/sample/CatherineTextures.txt).
