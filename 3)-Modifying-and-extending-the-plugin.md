@@ -17,7 +17,7 @@ This class contains the information of a single vertex, being:
 ```py
 self.coor = Vector # Vertex coordinate
 self.norm = Vector # Vertex normal vector
-self.colr = Touple # Vertex R G B Color
+self.colr = Tuple  # Vertex R G B Color
 self.uv   = Vector # Vertex U V coordinates
 ```
 
