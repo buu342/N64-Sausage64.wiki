@@ -135,3 +135,23 @@ void update_playerobject()
     sausage64_advance_anim(&modeldata, 1.0);
 }
 ```
+
+# Billboarding
+
+Sausage64 supports billboarding, but it is a little tricky to setup. This is due to me attempting to keep the billboarding math as lightweight as possible.
+
+### Mesh side
+On your mesh, you need the flat of the billboard surface (AKA what you want to face the camera) to be with its front on the **positive Z axis**. You should have a bone on the center of the billboard (as that's the center of rotation). 
+
+Next, to mark the bone as a billboard, select the bone in Pose Mode, go to the bone tab, and scroll to the bottom. You should see a section called "Custom Properties". Add a new custom property and name it `Billboard`. Your bone will now be marked as billboard on export.
+
+During animation, you are free to rotate the billboard bone to face the camera to help you visualize what is going on, just be aware that rotations will be ignored in the ROM (since it's going to always face the camera).
+
+### ROM side
+All you need to do is to call the following function in your scene draw code:
+```c
+sausage64_set_camera(view, projection);
+```
+Where `view` is your view matrix and `projection` is your projection matrix. 
+
+Once you've done that, you're all set! Sausage64 will automatically billboard any bones which were marked as such.
