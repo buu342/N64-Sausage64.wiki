@@ -34,3 +34,14 @@ Default Geometry Mode: G_SHADE | G_ZBUFFER | G_CULL_BACK | G_SHADING_SMOOTH | G_
 If you wish to remove one of the default geometry modes, you can do so by listing it in the flags with an exclamation mark. For instance, if you wanted to have a texture without backface culling, you'd provide the flag: `!G_CULL_BACK`.
 
 Each texture should be separated by a new line. For an example texture list, check [sample/CatherineTextures.txt](../tree/master/Sample%20Parser/sample/CatherineTextures.txt).
+
+
+# Important note regarding texture sorting
+
+One of the important optimization steps performed by Arabiki involves it trying to find the best texture loading order to reduce texture changes during mesh swaps. This, however, can be problematic if a specific mesh in your model has a lot of textures.
+
+Consider a single mesh which has 9 textures. Arabiki attempts to generate all possible combinations of texture loads to determine which is best. A model with 9 textures will have 9 factorial combinations (this means 9x8x7x...x2x1 combinations, equivalent to 362,880)! It's likely that your computer won't have enough memory to sort such a model.
+
+A bodge solution which I have included to fix this is to give the problematic mesh the `NoSort` property.
+
+Select the problem mesh's bone in Pose Mode. Then, go to the bone tab, and scroll to the bottom. You should see a section called "Custom Properties". Add a new custom property and name it `NoSort`, its value doesn't matter, only the name. Your bone will not have its textures sorted during arabiki's optimization stage.
