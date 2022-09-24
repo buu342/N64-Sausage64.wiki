@@ -44,4 +44,4 @@ Consider a single mesh which has 9 textures. Arabiki attempts to generate all po
 
 A bodge solution which I have included to fix this is to give the problematic mesh the `NoSort` property.
 
-Select the problem mesh's bone in Pose Mode. Then, go to the bone tab, and scroll to the bottom. You should see a section called "Custom Properties". Add a new custom property and name it `NoSort`, its value doesn't matter, only the name. Your bone will not have its textures sorted during arabiki's optimization stage.
+Select the problem mesh's bone in Pose Mode. Then, go to the bone tab, and scroll to the bottom. You should see a section called "Custom Properties". Add a new custom property and name it `NoSort`, its value doesn't matter, only the name. Your bone will not have its textures sorted during Arabiki's optimization stage.
