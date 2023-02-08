@@ -1,4 +1,4 @@
-This page contains a small tutorial on how to use the sample library. It assumes you have already converted your model to a format the library can use with a parsing tool, such as [Arabiki](../../tree/master/Sample%20Parser).
+This page contains a small tutorial on how to use the sample library. It assumes you have already converted your model to a format the library can use with a parsing tool, such as [Arabiki](../tree/master/Sample%20Parser).
 
 # Useful prerequisite knowledge
 The parser makes use of a bunch of data structs, of note are the `s64ModelData` type and the `s64ModelHelper` type. The former contains the mesh and animation data for each model, and should be treated as read only. The latter is a helper struct that contains information that is relevant to **each active model in the scene**. If you wish to have lots of different objects, each with a copy of the model+animation but working completely independently from each other, then you should have a `s64ModelHelper` for each object (which share the same `s64ModelData`). 
