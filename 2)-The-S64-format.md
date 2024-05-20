@@ -24,6 +24,9 @@ The `ROOT` keyword specifies the mesh's displacement from the world origin (0, 0
 ### Properties
 The `PROPERTIES` keyword specifies a list of custom properties to apply to this mesh, separated by spaces. These custom properties can be used for whatever the parser wants (for example, marking a bone as a [Billboard](http://www.opengl-tutorial.org/intermediate-tutorials/billboards-particles/billboards/)). This keyword is optional.
 
+### Parent
+The `PARENT` keyword specifies which bone the current mesh is a child of.
+
 ### Vertices
 The start of the list of vertices in the mesh is indicated with the `BEGIN VERTICES` keyword, and terminates with the `END VERTICES` keyword. Between the two keywords is the list of vertices, and each vertex is described as such:
 ```c
