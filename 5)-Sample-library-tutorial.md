@@ -149,7 +149,7 @@ void update_playerobject()
 
 Sausage64 supports billboarding, but it is a little tricky to setup. This is due to me attempting to keep the billboarding math as lightweight as possible.
 
-### Mesh side
+### Blender side
 On your mesh, you need the flat of the billboard surface (AKA what you want to face the camera) to be with its front pointing to the **positive Z axis**. You should have a bone on the center of the billboard (as that's the center of rotation). 
 
 Next, to mark the bone as a billboard, select the bone in Pose Mode, go to the bone tab, and scroll to the bottom. You should see a section called "Custom Properties". Add a new custom property and name it `Billboard`, its value doesn't matter, only the name. Your bone will now be marked as a billboard on export.
