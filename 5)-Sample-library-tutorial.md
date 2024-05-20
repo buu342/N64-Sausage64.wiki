@@ -164,3 +164,5 @@ sausage64_set_camera(view, projection);
 Where `view` is your view matrix and `projection` is your projection matrix. 
 
 Once you've done that, you're all set! Sausage64 will automatically billboard any bones which were marked as such.
+
+# LookAt
