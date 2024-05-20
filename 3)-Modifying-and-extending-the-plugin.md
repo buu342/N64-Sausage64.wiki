@@ -37,6 +37,7 @@ self.faces = []     # List of S64Face
 self.mats  = []     # List of materials used by this mesh
 self.props = []     # List of custom properties
 self.root  = Vector # Bone root location
+self.parent = ""    # Parent mesh name
 ```
 
 ## Animation related
