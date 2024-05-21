@@ -159,8 +159,9 @@ Before drawing, Sausage64 calculates the position of all the meshes for a given 
 ```c
 s64Transform* mesh_trans;
 
-// mesh_trans contains a pointer to the transform data of mesh with index zero
-mesh_trans = sausage64_get_meshtransform(modeldata, 0);
+// mesh_trans contains a pointer to the transform data of MESH_SomeBone
+// Calling it causes the transform data to be calculated for the given frame
+mesh_trans = sausage64_get_meshtransform(modeldata, MESH_SomeBone);
 
 // Perform manipulations on mesh_trans
 mesh_trans->pos[0] += 100;
@@ -168,8 +169,22 @@ mesh_trans->pos[0] += 100;
 // When drawing, the X value of mesh 0's translation has been moved by 100 units.
 sausage64_drawmodel(modeldata);
 
-// If you call sausage64_get_meshtransform on modeldata now, it will increment the internal counter. Don't do this!
+// If you call sausage64_get_meshtransform on modeldata now, it will increment the internal counter. Don't do this unless you know what you're doing!
 ```
+As was highlighted previously, the transforms are not applied hierarchically, so if you wish to also apply the manipulations on the children, you need to recursively iterate through them and manually calculate the new positions based on the previous one:
+```c
+for (int i=0; i<modeldata->mdldata->meshcount; i++)
+{
+    if (modeldata->mdldata->meshes[i].parent == MESH_SomeBone)
+    {
+        s64Transform* child_trans = sausage64_get_meshtransform(modeldata, i);
+        child_trans->pos[0] += 100;
+        // If this child also has children, you might wanna do this recursively instead of using a for loop
+    }
+}
+```
+You need to do this iteratively for each bone in the chain.
 
+:warning: You might ask, "is it possible to perform the manipulations in a pre-draw function?". The answer is yes, but you must be very careful because if want to manipulate the transforms for the children nodes, it might not work. The pre-draw function runs just before the actual rendering of the mesh is performed, remember that there is no guarantee that the children meshes haven't already been rendered by the time you modify the parent!
 
 # LookAt
