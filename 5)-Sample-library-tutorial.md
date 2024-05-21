@@ -203,3 +203,48 @@ typedef struct {
 
 # LookAt
 
+Sausage64 provides the `sausage64_lookat` function to allow the user to make meshes "lookat" something else. For instance, this can be used to make a character's head turn to face an object in the world. There are some caveats regarding how the mesh data is stored, so it is recommended that you read through the [Manipulating the model at runtime](#manipulating-the-model-at-runtime) section first.
+
+The Libultra and Libdragon sample ROM provides a pretty extensively documented example of how to perform the lookat for a character, shown here:
+```c
+float w;
+s64Transform* headtrans;
+float targetpos[3], targetdir[3];
+float eyepos[3] = {0, -25.27329f, 18.116f}; // This is the eye position, offset from the head mesh's root
+
+// First, we need the head's transform in model space
+headtrans = sausage64_get_meshtransform(catherine, MESH_Catherine_Head);
+
+// Now we can calculate the eye's position from the model's space
+// To make the code simpler, I am ignoring rotation and scaling of the head's transform
+// If you want to take the head's rotation into account, check the s64vec_rotate function in sausage64.c
+eyepos[0] = headtrans->pos[0] + eyepos[0];
+eyepos[1] = headtrans->pos[1] + eyepos[1];
+eyepos[2] = headtrans->pos[2] + eyepos[2];
+
+// Take the camera's position in world space and convert it to the model's space
+// In the sample ROM, the model is always at (0,0,0), so nothing magical here :P
+targetpos[0] = campos[0] - 0;
+targetpos[1] = campos[1] - 0;
+targetpos[2] = campos[2] - 0;
+
+// Calculate the direction vector and normalize it
+targetdir[0] = targetpos[0] - eyepos[0];
+targetdir[1] = targetpos[1] - eyepos[1];
+targetdir[2] = targetpos[2] - eyepos[2];
+w = 1/sqrtf(targetdir[0]*targetdir[0] + targetdir[1]*targetdir[1] + targetdir[2]*targetdir[2]);
+targetdir[0] *= w;
+targetdir[1] *= w;
+targetdir[2] *= w;
+
+// Put a limit on how much Catherine can turn her head
+// I'm just gonna check the angle between the target direction and the forward axis ((0, -1, 0) in Catherine's case)
+// instead of doing it properly by limiting pitch yaw and roll specifically.
+// Remember, if the head mesh rotates, the axis to check against must be properly calculated. 
+w = 1/((targetdir[0]*targetdir[0] + targetdir[1]*targetdir[1] + targetdir[2]*targetdir[2]) * (0*0 + (-1)*(-1) + 0*0));
+w = (targetdir[0]*0 + targetdir[1]*(-1) + targetdir[2]*0)*w;
+lookat_canseecam = (w >= 0.6);
+
+// Perform the lookat
+sausage64_lookat(catherine, MESH_Catherine_Head, targetdir, lookat_amount, true);
+```
