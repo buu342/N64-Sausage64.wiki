@@ -110,7 +110,7 @@ Example usage:
 void handleanimfinish(u16 anim)
 {
     if (anim == ANIMATION_MyCharacter_Attack1)
-        sausage64_set_anim(&modeldata, ANIMATION_MyModel_Idle);
+        sausage64_set_anim(modeldata, ANIMATION_MyModel_Idle);
 }
 
 void create_playerobject()
