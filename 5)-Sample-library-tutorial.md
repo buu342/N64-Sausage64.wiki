@@ -8,17 +8,17 @@ A detailed description of the struct is as follows:
 typedef struct {
     u8 interpolate;                // Boolean value that describes frame interpolation behaviour
     u8 loop;                       // Boolean value that describes animation looping behaviour
-    u32 curanimlen;                // The length (in frames) of the current animation
-    float animtick;                // The current animation tick
-    u32 curkeyframe;               // Which keyframe the animation is currently on
     u32 rendercount;               // Internal render counter. Don't touch!
     Mtx* matrix;                   // An array of matricies, one for each mesh object (Libultra only)
     void (*predraw)(u16);          // The pre draw function
     void (*postdraw)(u16);         // The post draw function
     void (*animcallback)(u16);     // The animation callback function
     s64ModelData* mdldata;         // The model data
-    s64Animation* curanim;         // A pointer to the current animation
     s64FrameTransform* transforms; // An array with the final transforms of each mesh for the current animation
+    s64AnimPlay curanim;           // The current animation playback
+    s64AnimPlay blendanim;         // The blending animation playback
+    f32 blendticks;                // The amount of ticks to blend the animation over
+    f32 blendticks_left;           // The amount of ticks left to do the blending
 } s64ModelHelper;
 ```
 
