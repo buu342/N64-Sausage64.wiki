@@ -102,6 +102,8 @@ For this to work, of course, you'll need to make sure that the display list for 
 
 If you wish to manipulate the mesh's positional/rotational data, this is covered in [Manipulating the model at runtime](#manipulating-the-model-at-runtime).
 
+To free the memory used by the `s64ModelHelper` struct, simply call `sausage64_freehelper`.
+
 # Animation callbacks
 
 Similar to drawing callbacks, you can attach a callback function that executes when the animation finishes. This is useful, for instance, if you want to go back to the idle animation/state when a character finishes their attack animation. Similar to the `predraw` and `postdraw` callbacks, the function takes a single argument (which is the currently playing ANIMATION_X_Z value).
