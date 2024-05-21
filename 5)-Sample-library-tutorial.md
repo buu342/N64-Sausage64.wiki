@@ -150,7 +150,7 @@ Once you've done that, you're all set! Sausage64 will automatically billboard an
 
 # Manipulating the model at runtime
 
-It is possible to manipulate the meshes of the model at runtime for custom effects, such as performing jiggle physics. However, to do this, it is important to understand some design decisions about the library.
+It is possible to manipulate the meshes of the model at runtime for custom effects, such as jiggle physics or IK. However, to do this, it is important to understand some design decisions about the library.
 
 For a bunch of optimization reasons, despite Sausage64 using a hierarchical modeling system, the actual implementation doesn't. Every single animation value (position, rotation, scale) is stored in model space relative to the root of the model, as opposed to being an offset of the previous bone in the chain. Furthermore, the meshes themselves are not stored in any hierarchical order, they are stored in whatever order the parser deemed optimal.
 
@@ -171,7 +171,9 @@ sausage64_drawmodel(modeldata);
 
 // If you call sausage64_get_meshtransform on modeldata now, it will increment the internal counter. Don't do this unless you know what you're doing!
 ```
+
 As was highlighted previously, the transforms are not applied hierarchically, so if you wish to also apply the manipulations on the children, you need to recursively iterate through them and manually calculate the new positions based on the previous one:
+
 ```c
 for (int i=0; i<modeldata->mdldata->meshcount; i++)
 {
@@ -180,11 +182,24 @@ for (int i=0; i<modeldata->mdldata->meshcount; i++)
         s64Transform* child_trans = sausage64_get_meshtransform(modeldata, i);
         child_trans->pos[0] += 100;
         // If this child also has children, you might wanna do this recursively instead of using a for loop
+        // Obviously, for rotations and scaling, these calculations are much trickier!
     }
 }
 ```
+
 You need to do this iteratively for each bone in the chain.
+
+The `s64Transform` structure is defined as:
+
+```c
+typedef struct {
+    f32 pos[3];   // X Y Z position
+    f32 rot[4];   // W X Y Z Quaternion
+    f32 scale[3]; // X Y Z scale
+} s64Transform;
+```
 
 :warning: You might ask, "is it possible to perform the manipulations in a pre-draw function?". The answer is yes, but you must be very careful because if want to manipulate the transforms for the children nodes, it might not work. The pre-draw function runs just before the actual rendering of the mesh is performed, remember that there is no guarantee that the children meshes haven't already been rendered by the time you modify the parent!
 
 # LookAt
+
