@@ -50,7 +50,7 @@ void create_playerobject()
 
 The default animation is set to the one who's `ANIMATION_X_Z` index is 0, so if you want it to be set to something else it's probably a good idea to call `sausage64_set_anim` after initializing the model. Example, with an animation called `Idle`:
 ```c
-sausage64_set_anim(&modeldata, ANIMATION_MyModel_Idle);
+sausage64_set_anim(modeldata, ANIMATION_MyModel_Idle);
 ```
 Of course, any time you want to change an animation, you call this function again. To actually make the animation advance, however, you must call the `sausage64_advance_anim` function as often as possible (like in your update or game tick function). The second argument of this function is the tick to advance the animation by (the larger the number, the faster it animates forwards/backwards). 
 
@@ -80,7 +80,7 @@ void handleplayerface(u16 meshpart)
 void create_playerobject()
 {
     modeldata = sausage64_initmodel(MODEL_MyCharacter);
-    sausage64_set_anim(&modeldata, ANIMATION_MyModel_Idle);
+    sausage64_set_anim(modeldata, ANIMATION_MyModel_Idle);
     
     // Set the pre draw function to the above one
     sausage64_set_predrawfunc(modeldata, handleplayerface);
@@ -157,7 +157,7 @@ It is possible to manipulate the meshes of the model at runtime for custom effec
 
 For a bunch of optimization reasons, despite Sausage64 using a hierarchical modeling system, the actual implementation doesn't. Every single animation value (position, rotation, scale) is stored in model space relative to the root of the model, as opposed to being an offset of the previous bone in the chain. Furthermore, the meshes themselves are not stored in any hierarchical order, they are stored in whatever order the parser deemed optimal.
 
-Before drawing, Sausage64 calculates the position of all the meshes for a given animation and stores them in the `transforms` array of the model helper. This step is performed in `sausage64_drawmodel` or in `sausage64_get_meshtransform`. To prevent the calculation from being done multiple times, the `transform` value of the helper struct contains a counter value that only increments when `sausage64_drawmodel` is called. 
+Before drawing, Sausage64 calculates the position of all the meshes for a given animation and stores them in the `transforms` array of the model helper. This step is performed in `sausage64_drawmodel` or in `sausage64_get_meshtransform`. To prevent the calculation from being done multiple times, the `transform` value of the helper struct contains a counter value that only increments when `sausage64_drawmodel` is called. In this example, we are going to translate the mesh with bone `SomeBone` on the X axis by 100 units.
 
 ```c
 s64Transform* mesh_trans;
