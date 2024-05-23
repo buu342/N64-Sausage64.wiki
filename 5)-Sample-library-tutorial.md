@@ -49,7 +49,7 @@ TO IMPLEMENT.
 
 ### Simple models without the Model Helper
 
-If your model does not have any animations, Arabiki will generate simplified structures without a s64ModelHelper struct (since there is no need for them without animations). To render these models in Libultra, simply call `gSPDisplayList`. With Libdragon, use `glCallList` with the ID being `s64Mesh.dl->guid_mdl`.
+If your model does not have any animations, Arabiki will generate simplified structures without a `s64ModelHelper` struct (since there is no need for them without animations). To render these models in Libultra, simply call `gSPDisplayList`. With Libdragon, use `glCallList` with the ID being `s64Mesh.dl->guid_mdl`.
 
 ### Using the Model Helper
 
