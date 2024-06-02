@@ -10,7 +10,7 @@ typedef struct {
     u8 loop;                       // Boolean value that describes animation looping behaviour
     u32 rendercount;               // Internal render counter. Don't touch!
     Mtx* matrix;                   // An array of matricies, one for each mesh object (Libultra only)
-    void (*predraw)(u16);          // The pre draw function
+    u8   (*predraw)(u16);          // The pre draw function
     void (*postdraw)(u16);         // The post draw function
     void (*animcallback)(u16);     // The animation callback function
     s64ModelData* mdldata;         // The model data
