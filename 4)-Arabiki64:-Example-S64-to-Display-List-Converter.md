@@ -98,7 +98,7 @@ The animation TOC is as follows:
 * 4 bytes with the keyframedata offset
 * 4 bytes with the keyframedata size
 
-There will be as many animation TOCs as the mesh count
+There will be as many animation TOCs as the animation count
 
 The animdata is as follows:
 * 4 bytes with the keyframe count
@@ -110,4 +110,4 @@ The keyframedata is as follows:
 * 16 bytes with W X Y Z quaternion rotation (stored as a float)
 * 12 bytes with X Y Z vector scale (stored as a float)
 
-There will be as many animdata+keyframedata groups as the mesh count
+There will be as many animdata+keyframedata groups as the animation count
