@@ -75,6 +75,8 @@ The mesh TOC is as follows:
 * 4 bytes with the dldata size
 * 4 bytes with the number of Gfx slots the dldata will occupy
 
+There will be as many mesh TOCs as the mesh count
+
 The meshdata is as follows:
 * 2 bytes with the parent mesh index
 * 1 byte that describes if this mesh is a billboard
@@ -88,11 +90,15 @@ The vertexdata is as follows:
 
 The dldata format is a bit complex and beyond the scope of this wiki. For more information, read the `dlist.c` file.
 
+There will be as many meshdata+vertexdata+dldata groups as the mesh count
+
 The animation TOC is as follows:
 * 4 bytes with the animdata offset
 * 4 bytes with the animdata size
 * 4 bytes with the keyframedata offset
 * 4 bytes with the keyframedata size
+
+There will be as many animation TOCs as the mesh count
 
 The animdata is as follows:
 * 4 bytes with the keyframe count
@@ -103,3 +109,5 @@ The keyframedata is as follows:
 * 12 bytes with X Y Z vector translation (stored as a float)
 * 16 bytes with W X Y Z quaternion rotation (stored as a float)
 * 12 bytes with X Y Z vector scale (stored as a float)
+
+There will be as many animdata+keyframedata groups as the mesh count
