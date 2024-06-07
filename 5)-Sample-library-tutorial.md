@@ -55,7 +55,7 @@ Once textured materials are loaded and the static model is generated, you are go
 
 If you wish to free the memory used by the GL textures or the display list, simply call `sausage64_unload_texture` and `sausage64_unload_staticmodel` respectively.
 
-### Simple models without the Model Helper
+##### Simple models without the Model Helper
 
 If your model does not have any animations, Arabiki will generate simplified structures without a `s64ModelHelper` struct (since there is no need for them without animations). To render these models in Libultra, simply call `gSPDisplayList`. With Libdragon, use `glCallList` with the ID being `s64Mesh.dl->guid_mdl`.
 
