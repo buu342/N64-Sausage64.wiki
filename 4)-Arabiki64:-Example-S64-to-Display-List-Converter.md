@@ -45,3 +45,61 @@ Consider a single mesh which has 9 textures. Arabiki attempts to generate all po
 A bodge solution which I have included to fix this is to give the problematic mesh the `NoSort` property.
 
 Select the problem mesh's bone in Pose Mode. Then, go to the bone tab, and scroll to the bottom. You should see a section called "Custom Properties". Add a new custom property and name it `NoSort`, its value doesn't matter, only the name. Your bone will not have its textures sorted during Arabiki's optimization stage.
+
+
+# Export Format
+
+For a while, Arabiki was designed to export models in array format, which you could then `#include` in your project. This was not the ideal way of generating models, but it was a temporary solution. However the Sausage64 library and Arabiki tool have been since updated to add support for custom binary model format.
+
+The binary model format is preferred because it allows the developer to load models from ROM and unload them when they're no longer necessary. Furthermore, said models can be loaded anywhere in memory, which wouldn't be possible with the old array format since the pointers would no longer be static.
+
+If you do have a good reason to use the array format (such as engine-specific models which are never unloaded), you can use the `-s` flag to enable the old behavior.
+
+
+### Binary format description
+
+This section describes the export format that was mentioned in the previous section. Please be aware that the numbers are stored **in big endian format**, and that all offsets are relative to the starting address of the file.
+
+* 4 byte header. First 3 bytes contain the characters 'S' '6' '4', and the last byte contains the version number
+* 2 bytes for the mesh count
+* 2 bytes for the animation count
+* 4 bytes containing the offset of the mesh Table of Contents
+* 4 bytes containing the offset of the animation Table of Contents
+
+The mesh TOC is as follows:
+* 4 bytes with the meshdata offset
+* 4 bytes with the meshdata size
+* 4 bytes with the vertexdata offset
+* 4 bytes with the vertexdata size
+* 4 bytes with the dldata offset
+* 4 bytes with the dldata size
+* 4 bytes with the number of Gfx slots the dldata will occupy
+
+The meshdata is as follows:
+* 2 bytes with the parent mesh index
+* 1 byte that describes if this mesh is a billboard
+* N bytes containing the name of the mesh
+
+The vertexdata is as follows:
+* 6 bytes containing X Y Z coordinates as an integer
+* 2 bytes of padding
+* 4 bytes with texture U V values as an integer
+* 4 bytes containing either R G B A values, or containing normal vector X Y Z values (plus one more byte of padding)
+
+The dldata format is a bit complex and beyond the scope of this wiki. For more information, read the `dlist.c` file.
+
+The animation TOC is as follows:
+* 4 bytes with the animdata offset
+* 4 bytes with the animdata size
+* 4 bytes with the keyframedata offset
+* 4 bytes with the keyframedata size
+
+The animdata is as follows:
+* 4 bytes with the keyframe count
+* N bytes (equivalent to keyframe count multiplied by 2) with the keyframe indices. Each keyframe index is 2 bytes
+* N bytes with the animation name
+
+The keyframedata is as follows:
+* 12 bytes with X Y Z vector translation (stored as a float)
+* 16 bytes with W X Y Z quaternion rotation (stored as a float)
+* 12 bytes with X Y Z vector scale (stored as a float)
