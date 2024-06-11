@@ -13,7 +13,7 @@ The plugin supports [split normals](https://docs.blender.org/manual/en/2.79/mode
 Modifiers are applied on export automatically. 
 
 ### Using the name "None"
-You cannot have materials or bones named "None", as these names are reserved for when a face has no texture and for when a mesh has no bones.
+You cannot have materials or bones named "None", as these names are reserved for when a face has no material and for when a mesh has no bones.
 
 ### Faces can only have up to 4 vertices
 This limitation is purely due to the Nintendo64's restrictions.
