@@ -62,8 +62,10 @@ This section describes the export format that was mentioned in the previous sect
 
 * 4 byte header. First 3 bytes contain the characters 'S' '6' '4', and the last byte contains the version number
 * 2 bytes for the mesh count
+* 2 bytes for the material count
 * 2 bytes for the animation count
 * 4 bytes containing the offset of the mesh Table of Contents
+* 4 bytes containing the offset of the material Table of Contents
 * 4 bytes containing the offset of the animation Table of Contents
 
 The mesh TOC is as follows:
@@ -71,9 +73,11 @@ The mesh TOC is as follows:
 * 4 bytes with the meshdata size
 * 4 bytes with the vertexdata offset
 * 4 bytes with the vertexdata size
+* 4 bytes with the facedata offset (OpenGL only)
+* 4 bytes with the facedata size (OpenGL only)
 * 4 bytes with the dldata offset
 * 4 bytes with the dldata size
-* 4 bytes with the number of Gfx slots the dldata will occupy
+* 4 bytes with the number of Gfx slots (or renderblocks in OpenGL's case) the dldata will occupy
 
 There will be as many mesh TOCs as the mesh count
 
@@ -88,9 +92,47 @@ The vertexdata is as follows:
 * 4 bytes with texture U V values as an integer
 * 4 bytes containing either R G B A values, or containing normal vector X Y Z values (plus one more byte of padding)
 
-The dldata format is a bit complex and beyond the scope of this wiki. For more information, read the `dlist.c` file.
+The dldata format in Libultra is a bit complex and beyond the scope of this wiki. For more information, read the `dlist.c`.
+In libdragon, the dldata instead is as follows:
+* 2 bytes with the vertex count
+* 2 bytes with the vertex offset
+* 2 bytes with the face count
+* 2 bytes with the face offset
+* 4 bytes with the material id
 
-There will be as many meshdata+vertexdata+dldata groups as the mesh count
+There will be as many meshdata+vertexdata+(facedata)+dldata groups as the mesh count. In libdragon, the number of dldatas is described by the slot count.
+
+The material TOC is as follows:
+* 4 bytes with the matdata offset
+* 4 bytes with the matdata size
+* 4 bytes with the material offset
+* 4 bytes with the material size
+
+There will be as many material TOCs as the material count
+
+The matdata is as follows:
+* 1 byte with the material type
+* 1 byte with the lighting flag
+* 1 byte with the frontface culling flag
+* 1 byte with the backface culling flag
+* 1 byte with the smooth shading flag
+* 1 byte with the depthtest flag
+* N bytes containing the name of the material
+
+If the matdata type is a texture:
+* 4 bytes with the texture width
+* 4 bytes with the texture height
+* 4 bytes with the texture filter
+* 2 bytes with the texture wrapping on the S axis
+* 2 bytes with the texture wrapping on the T axis
+
+If the matdata type is primcolor:
+* 1 byte with R color
+* 1 byte with G color
+* 1 byte with B color
+* 1 byte with A color
+
+There will be as many texture+primcolor groups as the material count
 
 The animation TOC is as follows:
 * 4 bytes with the animdata offset
